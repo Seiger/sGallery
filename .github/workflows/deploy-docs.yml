@@ -11,9 +11,13 @@ permissions:
   pages: write
   id-token: write
 
-# Shared by site changes and calls from every package branch.
+env:
+  # Pages accepts runs from docs and 1.x. Other package branches build their own docs in CI.
+  DOCS_PREVIEW_BRANCH: ${{ github.ref != 'refs/heads/docs' && github.ref != 'refs/heads/1.x' && github.ref_name || '' }}
+
+# Keep preview builds out of the Pages publication queue.
 concurrency:
-  group: sgallery-documentation-pages
+  group: sgallery-documentation-${{ (github.ref == 'refs/heads/docs' || github.ref == 'refs/heads/1.x') && 'pages' || format('preview-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -22,6 +26,7 @@ jobs:
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       site-sha: ${{ steps.site.outputs.commit }}
+      publish: ${{ env.DOCS_PREVIEW_BRANCH == '' }}
     steps:
       - name: Checkout documentation site
         id: site
@@ -46,7 +51,7 @@ jobs:
       - name: Checkout canonical branch documentation only
         uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.branch }}
+          ref: ${{ env.DOCS_PREVIEW_BRANCH != '' && github.sha || matrix.branch }}
           path: source
           sparse-checkout: docs
           sparse-checkout-cone-mode: false
@@ -88,12 +93,15 @@ jobs:
       - run: npm run docs:prepare
       - run: npm run build
       - uses: actions/configure-pages@v5
+        if: needs.configure.outputs.publish == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: needs.configure.outputs.publish == 'true'
         with:
           path: build
 
   deploy:
-    needs: build
+    needs: [configure, build]
+    if: needs.configure.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

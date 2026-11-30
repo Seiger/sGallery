@@ -13,6 +13,23 @@ test('production registry has one explicit current major branch', () => {
     assert.equal(config.localeSources.ru, 'uk');
 });
 
+test('a CI preview builds only its package branch and keeps explicit registries available', (t) => {
+    const originalPreview = process.env.DOCS_PREVIEW_BRANCH;
+    t.after(() => {
+        if (originalPreview === undefined) delete process.env.DOCS_PREVIEW_BRANCH;
+        else process.env.DOCS_PREVIEW_BRANCH = originalPreview;
+    });
+
+    process.env.DOCS_PREVIEW_BRANCH = '2.x';
+    const preview = loadConfig();
+    assert.deepEqual(preview.lines.map(({branch, status, route}) => ({branch, status, route})), [
+        {branch: '2.x', status: 'current', route: ''}
+    ]);
+    assert.equal(preview.localeSources.ru, 'uk');
+    const registryFile = path.resolve(__dirname, '../docs.config.json');
+    assert.deepEqual(loadConfig(registryFile), validateConfig(JSON.parse(fs.readFileSync(registryFile, 'utf8'))));
+});
+
 test('localized site messages retain the Ukrainian keys and placeholders', () => {
     const messages = (locale) => require(path.join(__dirname, '../i18n', locale, 'code.json'));
     const canonical = messages('uk');
