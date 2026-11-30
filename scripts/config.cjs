@@ -36,12 +36,17 @@ function validateConfig(config) {
 }
 
 /**
- * Load production configuration, or an explicitly supplied local test registry.
+ * Load the production, CI preview, or explicitly supplied local registry.
  * @param {string} [filename] Optional registry path.
  * @returns {object} Validated registry.
  */
-function loadConfig(filename = process.env.DOCS_CONFIG || path.resolve(__dirname, '../docs.config.json')) {
-    return validateConfig(JSON.parse(fs.readFileSync(filename, 'utf8')));
+function loadConfig(filename = process.env.DOCS_CONFIG) {
+    const config = JSON.parse(fs.readFileSync(filename || path.resolve(__dirname, '../docs.config.json'), 'utf8'));
+    const preview = !filename && process.env.DOCS_PREVIEW_BRANCH;
+    if (preview) {
+        config.lines = [{version: preview, branch: preview, label: preview, status: 'current'}];
+    }
+    return validateConfig(config);
 }
 
 module.exports = {loadConfig, validateConfig};
