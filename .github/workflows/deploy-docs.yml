@@ -2,12 +2,7 @@ name: Rebuild branch documentation
 
 on:
   push:
-    branches: ['[0-9]+.x']
-    paths:
-      - 'docs/**'
-      - '!docs/audit/**'
-      - '!docs/testing/**'
-      - '.github/workflows/deploy-docs.yml'
+    branches: ['2.x']
   workflow_dispatch:
 
 permissions:
