@@ -93,6 +93,8 @@ Use the `imageCacheDir` key to choose the project-relative public directory for 
 
 The default is `assets/cache/` for backward compatibility. After changing the directory, run `php artisan vendor:publish --tag=sGallery`. It creates `.gitignore` and `index.html` in the selected directory without changing existing generated images.
 
+Hardened server configurations deny `assets/cache/` except phpThumb's `assets/cache/images/`: the `ht.access` and `ng.inx` templates of some Evolution CMS 3.5 and 3.6 releases, or a hand-written nginx config. Behind such a configuration a thumbnail returns 403 or 404 although its file exists. Allow existing image files in every folder of `assets/cache/`, or set `imageCacheDir` to a directory the server serves, for example `assets/cache/images/sgallery/`. sGallery then creates the thumbnails again in the new directory; the files in the old one stay until you delete them.
+
 ## Manager settings
 
 Since 1.7.0, the system configuration page includes an sGallery tab for image quality,

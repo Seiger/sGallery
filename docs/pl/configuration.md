@@ -51,3 +51,5 @@ $url = sGallery::file($item->src)
 ```
 
 Domyślny katalog obrazów wynikowych to `assets/cache/`. Po zmianie `imageCacheDir` uruchom `php artisan vendor:publish --tag=sGallery` z katalogu `core`. Czyszczenie pamięci podręcznej w panelu usuwa zindeksowane pliki wynikowe sGallery i zachowuje oryginały. Listę formatów znajdziesz w [dokumentacji referencyjnej](./reference.md).
+
+Wzmocnione konfiguracje serwera blokują dostęp do `assets/cache/` z wyjątkiem katalogu phpThumb `assets/cache/images/`: dotyczy to szablonów `ht.access` i `ng.inx` niektórych wydań Evolution CMS 3.5 i 3.6 lub ręcznie napisanej konfiguracji nginx. Przy takiej konfiguracji miniatura zwraca 403 lub 404, choć jej plik istnieje. Należy zezwolić na dostęp do istniejących plików obrazów we wszystkich folderach `assets/cache/` albo ustawić `imageCacheDir` na katalog udostępniany przez serwer, na przykład `assets/cache/images/sgallery/`. sGallery utworzy wtedy miniatury ponownie w nowym katalogu; pliki w starym pozostaną, dopóki nie zostaną usunięte.

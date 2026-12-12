@@ -51,3 +51,5 @@ $url = sGallery::file($item->src)
 ```
 
 Das Standardverzeichnis für abgeleitete Bilder ist `assets/cache/`. Führen Sie nach einer Änderung von `imageCacheDir` im Verzeichnis `core` den Befehl `php artisan vendor:publish --tag=sGallery` aus. Die Cache-Bereinigung im Manager entfernt die indexierten sGallery-Derivate und erhält die Originale. Die unterstützten Formate stehen in der [Referenz](./reference.md).
+
+Gehärtete Serverkonfigurationen sperren `assets/cache/` mit Ausnahme von `assets/cache/images/` für phpThumb: die Vorlagen `ht.access` und `ng.inx` einiger Versionen von Evolution CMS 3.5 und 3.6 oder eine selbst geschriebene nginx-Konfiguration. Hinter einer solchen Konfiguration liefert ein Vorschaubild 403 oder 404, obwohl seine Datei existiert. Erlauben Sie vorhandene Bilddateien in allen Ordnern von `assets/cache/` oder setzen Sie `imageCacheDir` auf ein Verzeichnis, das der Server ausliefert, zum Beispiel `assets/cache/images/sgallery/`. sGallery erstellt die Vorschaubilder dann im neuen Verzeichnis neu; die Dateien im alten bleiben erhalten, bis Sie sie löschen.
