@@ -14,4 +14,4 @@ sidebar_position: 9
 | An upload is rejected | Check the file content, extension and the CMS upload settings. For a shared library file, check the configured browser directory and permissions. |
 | The preview still shows an old image | Reload the page, check that the template requests the current item URL and confirm the source file has changed at that path. |
 | Composer cannot install on PHP 8.6 | Check that your Evolution build contains the fix linked in [Getting started](./getting-started.md#install-in-evolution-cms). |
-| A thumbnail returns 403 or 404 although its file exists | Whether the server serves images from `assets/cache/`: see [the cache directory](./configuration.md#generated-image-cache). |
+| A thumbnail returns 403 or 404 although its file exists | Whether the server serves the `imageCacheDir` folder: see [the cache directory](./configuration.md#generated-image-cache). |
