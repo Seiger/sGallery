@@ -13,3 +13,4 @@ sidebar_position: 9
 | Na stronie widać oryginał | Sprawdź kodek i żądany format. Przy dużym obrazie lub powolnym przekształceniu sprawdź [proces wykonawczy sTask](./background-image-optimization.md). |
 | Plik został odrzucony | Sprawdź typ zawartości, rozszerzenie i dozwolone przesyłanie plików w CMS. W przypadku plików biblioteki sprawdź też jej ustawienia i uprawnienia. |
 | Composer zatrzymuje się na PHP 8.6 | Sprawdź, czy używana wersja Evolution zawiera [poprawkę instalacji](./getting-started.md). |
+| Miniatura zwraca 403 lub 404, choć jej plik istnieje | Czy serwer udostępnia folder `imageCacheDir`: zob. [katalog pamięci podręcznej](./configuration.md#watermarks). |
