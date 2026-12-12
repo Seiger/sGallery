@@ -51,3 +51,5 @@ $url = sGallery::file($item->src)
 ```
 
 Le répertoire par défaut des images dérivées est `assets/cache/`. Après modification de `imageCacheDir`, exécutez `php artisan vendor:publish --tag=sGallery` depuis `core`. Le nettoyage du cache dans le gestionnaire supprime les dérivés indexés par sGallery et préserve les originaux. Consultez la [référence](./reference.md) pour la liste des formats.
+
+Les configurations de serveur renforcées interdisent `assets/cache/`, sauf le répertoire `assets/cache/images/` de phpThumb : les modèles `ht.access` et `ng.inx` de certaines versions d'Evolution CMS 3.5 et 3.6, ou une configuration nginx écrite à la main. Derrière une telle configuration, une miniature renvoie 403 ou 404 alors que son fichier existe. Autorisez les fichiers image existants dans tous les dossiers de `assets/cache/`, ou définissez `imageCacheDir` sur un répertoire que le serveur sert, par exemple `assets/cache/images/sgallery/`. sGallery recrée alors les miniatures dans le nouveau répertoire ; les fichiers de l'ancien restent jusqu'à ce que vous les supprimiez.
