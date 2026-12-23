@@ -61,6 +61,7 @@ try {
         'en' => ['Default watermark', 'Invalid output format.'],
         'uk' => ['Типовий водяний знак', 'Некоректний формат результату.'],
         'ru' => ['Типовий водяний знак', 'Некоректний формат результату.'],
+        'ja' => ['デフォルトの透かし', '出力形式が正しくありません。'],
     ] as $locale => [$label, $formatError]) {
         $translator->setLocale($locale);
         $localized = $factory->make('sGallery::settings', ['settings'=>$saved,'resourceTemplates'=>\EvolutionCMS\Models\SiteTemplate::all(),'token'=>'test-token'])->render();
